@@ -4,28 +4,153 @@ import { getCollection } from "astro:content";
 import BlogListSection from "../components/blog/BlogListSection.astro";
 import { organizeBlogPosts } from "../utils/blog";
 
-const blogEntries = await getCollection("blog");
-const { featuredPost, regularPosts } = organizeBlogPosts(blogEntries);
-const normalPosts = regularPosts.slice(0, 6);
-
+const { featuredPost, regularPosts } = organizeBlogPosts(await getCollection("blog"));
+const compare = "/blog/vpn-recommendation/";
+const risk = "/blog/scamvpn/%E6%B1%87%E6%80%BB/";
+const cycles = [
+  { id: "month", name: "月付" },
+  { id: "once", name: "一次性流量包" },
+  { id: "year", name: "年付" },
+];
+const records = [
+  { cycle: "month", name: "XXYun 入门月付", price: "¥9.99 / 月", quota: "100 GB / 月", source: "11 月 23 日 · 用户截图", href: "/blog/xxyun/" },
+  { cycle: "month", name: "环球梯轻享", price: "¥22 / 月", quota: "120 GB / 月", source: "10 月 2 日 · 套餐资料", href: "/blog/huanqiuti/" },
+  { cycle: "once", name: "XXYun 不限时小包", price: "¥66.66 / 次", quota: "500 GB 整包", source: "11 月 23 日 · 用户截图", href: "/blog/xxyun/" },
+  { cycle: "once", name: "环球梯随行包", price: "¥99 / 次", quota: "整包总量未确认", source: "10 月 2 日 · 套餐资料", href: "/blog/huanqiuti/" },
+  { cycle: "year", name: "Lumo Lite", price: "¥119 / 年", quota: "365 GiB 全年", source: "10 月 27 日 · 套餐资料", href: "/blog/lumo/" },
+];
+const checks = [
+  { n: "01", title: "查历史风险", description: "看到停服传闻，先核对日期、受影响范围和原始材料。", href: risk, label: "查风险档案" },
+  { n: "02", title: "算实付和流量", description: "把首付款和流量周期一起看。年付月均价不等于能按月买。", href: compare, label: "看机场对比" },
+  { n: "03", title: "确认能用再续费", description: "先核对常用设备能否导入订阅，再用自己的网络试一个周期。", href: "/editorial-policy/", label: "看核验方法" },
+];
 const metadata = {
-	title: "机场推荐与风险预警",
-	description:
-		"按稳定性、风险与使用场景整理机场候选清单，并提供最新评测、套餐核验、购买前风险提醒与月付试用建议，帮助读者谨慎筛选服务。",
-	keywords: ["机场推荐", "翻墙", "VPN", "节点评测", "科学上网"],
-	canonical: Astro.url.href,
+  title: "机场推荐与套餐对比｜月付、不限时流量和风险档案",
+  description: "按月付、一次性流量包和年付查看机场套餐记录，比较首付款和流量周期。购买或续费前，查看机场风险档案、订阅兼容和核验方法。",
+  keywords: ["机场推荐", "机场套餐对比", "月付机场", "不限时流量", "机场跑路"],
+  canonical: Astro.url.href,
 };
 ---
-
 <BaseLayout metadata={metadata}>
-	<BlogListSection
-		posts={normalPosts}
-		featuredPost={featuredPost}
-		showFeatured={true}
-		showMoreLink={true}
-		moreLinkHref="/blog"
-		moreLinkText="查看更多文章"
-		headingTitle="机场推荐与风险预警"
-		headingSubtitle="按稳定性、风险与使用场景整理机场候选清单，帮助你核验套餐，并在购买前识别风险。"
-	/>
+  <div class="market">
+    <section class="market-hero" aria-labelledby="buy-heading">
+      <div class="hero-main">
+        <p class="kicker">二毛 · 机场选购台</p>
+        <h1 id="buy-heading">机场套餐对比<br />先看付多少钱</h1>
+        <p class="hero-copy">月付、年付和一次性流量包分开看。先找到符合预算的套餐，再查订阅限制和历史风险。</p>
+        <div class="market-actions">
+          <a class="solid" href="#plan-table">按付款方式选</a>
+          <a class="outline" href={compare}>查看机场总表</a>
+        </div>
+      </div>
+      <aside class="hero-risk" aria-labelledby="risk-heading">
+        <p class="kicker">续费前也值得看</p>
+        <h2 id="risk-heading">跑路与停服风险档案</h2>
+        <p>短时断连不能证明停服。遇到入口打不开或社区有传闻，先看历史记录和证据。</p>
+        <a href={risk}>查看风险档案 <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    <section id="plan-table" class="market-plans" aria-labelledby="plans-heading" data-plan-board>
+      <div class="section-top">
+        <div><p class="kicker">套餐对照</p><h2 id="plans-heading">你想怎么付？</h2></div>
+        <p>下表是 2026 年有日期的套餐记录。购买时看结算页金额。</p>
+      </div>
+      <div hidden class="filters" data-plan-filters aria-label="按付款方式筛选">
+        <button type="button" data-cycle="all" aria-pressed="true">全部</button>
+        {cycles.map(c => <button type="button" data-cycle={c.id} aria-pressed="false">{c.name}</button>)}
+      </div>
+      <p class="filter-note" data-filter-note aria-live="polite">共 {records.length} 条套餐记录</p>
+      <ul class="plan-list">
+        {records.map(r => <li data-record={r.cycle} class="plan-row">
+          <div class="plan-name"><span>{cycles.find(c => c.id === r.cycle)?.name}</span><h3>{r.name}</h3></div>
+          <div><span>记录价</span><strong>{r.price}</strong></div>
+          <div><span>流量</span><strong>{r.quota}</strong></div>
+          <div class="plan-source"><span>{r.source}</span><a href={r.href} aria-label={r.name + "：看套餐详情"}>看套餐详情 <span aria-hidden="true">→</span></a></div>
+        </li>)}
+      </ul>
+      <a class="market-text-link" href={compare}>查看完整机场对比表 <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="market-check" aria-labelledby="checks-heading">
+      <p class="kicker">付款前检查</p>
+      <h2 id="checks-heading">这三件事先确认</h2>
+      <div class="checks">
+        {checks.map(c => <article class="check"><span>{c.n}</span><h3>{c.title}</h3><p>{c.description}</p><a href={c.href}>{c.label} <span aria-hidden="true">→</span></a></article>)}
+      </div>
+    </section>
+  </div>
+  <BlogListSection
+    posts={regularPosts.slice(0, 6)}
+    featuredPost={featuredPost}
+    showFeatured={true}
+    showMoreLink={true}
+    moreLinkHref="/blog"
+    moreLinkText="查看全部评测"
+    headingTitle="近期评测与套餐记录"
+    headingSubtitle="逐家查看套餐来源、订阅限制和付款条件。"
+    headingLevel="h2"
+  />
 </BaseLayout>
+
+<script>
+  const board = document.querySelector("[data-plan-board]");
+  const controls = board?.querySelector<HTMLElement>("[data-plan-filters]");
+  const note = board?.querySelector("[data-filter-note]");
+  const rows = board?.querySelectorAll<HTMLElement>("[data-record]");
+  if (controls && rows && note) {
+    controls.hidden = false;
+    controls.addEventListener("click", event => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-cycle]");
+      if (!button || !controls.contains(button)) return;
+      const key = button.dataset.cycle;
+      controls.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      rows.forEach(row => { row.hidden = key !== "all" && row.dataset.record !== key; });
+      const selected = [...rows].filter(row => !row.hidden).length;
+      note.textContent = "显示 " + selected + " 条套餐记录";
+    });
+  }
+</script>
+
+<style>
+  .market{max-width:76rem;margin:auto;padding:clamp(1rem,4vw,3.3rem) clamp(1rem,4vw,2.2rem) 0;--forest:#145744;--pale:#edf7f1;--hair:#bfd8cb;--ink:#183c30}
+  :global([data-theme="dark"]) .market{--forest:#a9e8d0;--pale:#142c25;--hair:#386153;--ink:#d9f1e8}
+  .market-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1rem}
+  .hero-main,.hero-risk{border:1px solid var(--hair);border-radius:1.35rem;padding:clamp(1.4rem,4.5vw,3.8rem);min-width:0}
+  .hero-main{background:var(--pale);color:var(--ink)}
+  .hero-risk{background:var(--card);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-top:.3rem solid var(--forest)}
+  .kicker{font-size:.81rem;font-weight:750;letter-spacing:.095em;color:var(--forest)}
+  h1{font-size:clamp(2.27rem,5.9vw,4.9rem);font-weight:850;letter-spacing:-.045em;line-height:1.08;margin:.7rem 0 1.05rem}
+  h2{font-size:clamp(1.45rem,3vw,2.38rem);line-height:1.22;font-weight:800;margin:.35rem 0 .6rem}
+  .hero-copy,.hero-risk>p:not(.kicker),.section-top>p,.market-check article p{line-height:1.65;max-width:35ch}
+  .hero-risk>p:not(.kicker),.section-top>p,.market-check article p,.filter-note,.plan-row div>span{color:var(--muted-foreground)}
+  .market-actions{display:flex;gap:.63rem;flex-wrap:wrap;margin-top:1.35rem}
+  .market-actions a,.filters button{border-radius:.6rem;padding:.64rem .92rem;border:1px solid var(--hair);font-weight:750}
+  .market-actions .solid,.filters button[aria-pressed="true"]{background:#145744;color:white;border-color:#145744}
+  .market-actions .outline{background:var(--card);color:var(--forest)}
+  .hero-risk a,.market-text-link,.market-check a,.plan-source a{display:inline-block;color:var(--forest);font-weight:730;text-decoration:underline;text-underline-offset:.23em}
+  .hero-risk a,.market-text-link,.market-check a{margin-top:1rem}
+  .market-plans,.market-check{margin-top:clamp(2rem,6vw,4.3rem);scroll-margin-top:5rem}
+  .section-top{display:flex;justify-content:space-between;gap:1rem;align-items:end}
+  .filters:not([hidden]){display:flex;gap:.44rem;flex-wrap:wrap;margin:1rem 0 .55rem}
+  .filters button{background:var(--card);cursor:pointer;padding:.48rem .8rem}
+  .filter-note{font-size:.88rem;margin:.6rem 0}
+  .plan-list{border:1px solid var(--hair);background:var(--card);border-radius:1.1rem;padding:.25rem 1rem}
+  .plan-row:not([hidden]){display:grid;grid-template-columns:1.55fr .85fr 1.02fr 1.35fr;gap:.6rem;align-items:center;padding:.8rem .15rem}
+  .plan-row:not(:last-child){border-bottom:1px solid var(--hair)}
+  .plan-row div>span{display:block;font-size:.8rem;margin-bottom:.2rem}
+  .plan-row h3,.check h3{font-weight:770;font-size:1.06rem}
+  .plan-row .plan-source a span,.market-check a span{display:inline}
+  .checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1rem}
+  .check{border-top:2px solid var(--hair);padding:.92rem .4rem .3rem}
+  .check>span{color:var(--forest);font-size:.85rem;font-weight:800}
+  .check h3{margin:.25rem 0}
+  @media(max-width:680px){
+    .market-hero{grid-template-columns:1fr}
+    .section-top{display:block}
+    .plan-row:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+    .plan-name,.plan-source{grid-column:1/-1}
+    .plan-source{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+    .checks{grid-template-columns:1fr}
+  }
+</style>

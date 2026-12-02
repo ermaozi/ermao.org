@@ -15,6 +15,8 @@ export const siteConfig = {
     email: "mailto:admin@ermao.net",
   },
   navLinks: [
+    { text: "套餐对比", href: "/blog/vpn-recommendation/" },
+    { text: "风险档案", href: "/blog/scamvpn/%E6%B1%87%E6%80%BB/" },
     { text: "博客", href: "/blog" },
     { text: "关于", href: "/about" },
     { text: "评测方法", href: "/editorial-policy" },
