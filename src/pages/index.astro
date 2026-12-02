@@ -20,9 +20,9 @@ const records = [
   { cycle: "year", name: "Lumo Lite", price: "¥119 / 年", quota: "365 GiB 全年", source: "10 月 27 日 · 套餐资料", href: "/blog/lumo/" },
 ];
 const checks = [
-  { n: "01", title: "查历史风险", description: "看到停服传闻，先核对日期、受影响范围和原始材料。", href: risk, label: "查风险档案" },
-  { n: "02", title: "算实付和流量", description: "把首付款和流量周期一起看。年付月均价不等于能按月买。", href: compare, label: "看机场对比" },
-  { n: "03", title: "确认能用再续费", description: "先核对常用设备能否导入订阅，再用自己的网络试一个周期。", href: "/editorial-policy/", label: "看核验方法" },
+  { n: "01", title: "查历史风险", description: "有停服传闻，查公告日期和受影响范围。", href: risk, label: "查风险档案" },
+  { n: "02", title: "算实付和流量", description: "年付看整年总价，也要看流量按月重置还是全年共用。", href: compare, label: "看机场对比" },
+  { n: "03", title: "问清怎么导入订阅", description: "有的套餐只支持专用 App。想用自己的客户端，付款前问清楚。", href: "/editorial-policy/", label: "看核验方法" },
 ];
 const metadata = {
   title: "机场推荐与套餐对比｜月付、不限时流量和风险档案",
@@ -35,26 +35,24 @@ const metadata = {
   <div class="market">
     <section class="market-hero" aria-labelledby="buy-heading">
       <div class="hero-main">
-        <p class="kicker">二毛 · 机场选购台</p>
-        <h1 id="buy-heading">机场套餐对比<br />先看付多少钱</h1>
-        <p class="hero-copy">月付、年付和一次性流量包分开看。先找到符合预算的套餐，再查订阅限制和历史风险。</p>
+        <h1 id="buy-heading">机场套餐对比</h1>
+        <p class="hero-copy">想先试用，看月付；用得少，看一次性流量包。选年付前，算清一次要付多少。</p>
         <div class="market-actions">
           <a class="solid" href="#plan-table">按付款方式选</a>
           <a class="outline" href={compare}>查看机场总表</a>
         </div>
       </div>
       <aside class="hero-risk" aria-labelledby="risk-heading">
-        <p class="kicker">续费前也值得看</p>
         <h2 id="risk-heading">跑路与停服风险档案</h2>
-        <p>短时断连不能证明停服。遇到入口打不开或社区有传闻，先看历史记录和证据。</p>
+        <p>官网打不开、订阅更新失败？先查有没有停服公告或其他用户的记录。</p>
         <a href={risk}>查看风险档案 <span aria-hidden="true">→</span></a>
       </aside>
     </section>
 
     <section id="plan-table" class="market-plans" aria-labelledby="plans-heading" data-plan-board>
       <div class="section-top">
-        <div><p class="kicker">套餐对照</p><h2 id="plans-heading">你想怎么付？</h2></div>
-        <p>下表是 2026 年有日期的套餐记录。购买时看结算页金额。</p>
+        <div><h2 id="plans-heading">月付、年付和一次性流量包</h2></div>
+        <p>以下是 2026 年的套餐记录，现价看结算页。</p>
       </div>
       <div hidden class="filters" data-plan-filters aria-label="按付款方式筛选">
         <button type="button" data-cycle="all" aria-pressed="true">全部</button>
@@ -73,8 +71,7 @@ const metadata = {
     </section>
 
     <section class="market-check" aria-labelledby="checks-heading">
-      <p class="kicker">付款前检查</p>
-      <h2 id="checks-heading">这三件事先确认</h2>
+      <h2 id="checks-heading">下单前看什么</h2>
       <div class="checks">
         {checks.map(c => <article class="check"><span>{c.n}</span><h3>{c.title}</h3><p>{c.description}</p><a href={c.href}>{c.label} <span aria-hidden="true">→</span></a></article>)}
       </div>
@@ -87,8 +84,8 @@ const metadata = {
     showMoreLink={true}
     moreLinkHref="/blog"
     moreLinkText="查看全部评测"
-    headingTitle="近期评测与套餐记录"
-    headingSubtitle="逐家查看套餐来源、订阅限制和付款条件。"
+    headingTitle="近期机场评测"
+    headingSubtitle=""
     headingLevel="h2"
   />
 </BaseLayout>
