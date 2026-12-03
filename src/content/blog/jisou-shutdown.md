@@ -17,6 +17,7 @@ tags:
 ## 只想继续搜索，用这些入口
 
 - [神马搜索机器人](https://t.me/smss?start=spread_1453425105)：打开 Telegram 后点「开始」。
+- [神马搜索群 @shmsos](https://t.me/shmsos)：群里也有神马搜索机器人。
 - [快搜机器人](https://t.me/kuai?start=a_O1BY2O)：想私聊搜索可以用这个入口。
 - [快搜群](https://t.me/kuaiso12)：想在群里找资源可以打开这里。它不处理极搜退款。
 
