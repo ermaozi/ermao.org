@@ -117,7 +117,7 @@ const finalArticleTags = metadata?.articleTags || [];
             </main>
             <Footer />
         </div>
-        <SpeedInsights />
-        <Analytics />
+        {process.env.VERCEL === "1" && <SpeedInsights />}
+        {process.env.VERCEL === "1" && <Analytics />}
     </body>
 </html>
