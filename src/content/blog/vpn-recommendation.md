@@ -2,7 +2,7 @@
 title: 2026年机场快速筛选、套餐对比与风险提醒
 description: 依据二毛主站当前数据，按最低套餐、通用订阅、不限时流量包与风险状态形成机场候选清单，并提供购买前核验、短周期测试和备用方案建议。
 pubDate: "2026-02-24"
-updatedDate: "2026-10-27"
+updatedDate: "2026-12-12"
 author: ErMaozi
 pinned: true
 tags:
@@ -71,7 +71,7 @@ tags:
 | 44 | [瞬云](/blog/瞬云/) | 8.25元 59G/月 | 是 | 无 |
 | 45 | [秒秒云](/blog/miaomiaoyun-airport/) | 14元 128GB/月 | 是 | 有 |
 | 46 | [跨界云](/blog/kuajiecloud-airport/) | 20元 120GB/月 | 是 | 无 |
-| 47 | [Firefly](/blog/firefly-airport/) | 96元 60GB/月（年付） | 是 | 有 |
+| 47 | [Firefly](/blog/firefly-airport/) | 96元 60GB/月（年付） | 否 | 有 |
 | 48 | [浪网](/blog/wangwang-airport/) | 30元 150GB/月 | 否 | 有 |
 | 49 | [梯子云（LadderCloud）](/blog/laddercloud/) | 25元 125GB/月 | 是 | 有 |
 | 50 | [无忧链接](/blog/wuyoulink/) | 12.92元 100GB/月 | 是 | 有 |
