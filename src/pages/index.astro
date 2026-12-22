@@ -1,153 +1,71 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import BlogListSection from "../components/blog/BlogListSection.astro";
-import { organizeBlogPosts } from "../utils/blog";
-
-const { featuredPost, regularPosts } = organizeBlogPosts(await getCollection("blog"));
+import comparison from "../content/blog/vpn-recommendation.md?raw";
 const compare = "/blog/vpn-recommendation/";
 const risk = "/blog/scamvpn/%E6%B1%87%E6%80%BB/";
-const cycles = [
-  { id: "month", name: "月付" },
-  { id: "once", name: "一次性流量包" },
-  { id: "year", name: "年付" },
-];
-const records = [
-  { cycle: "month", name: "XXYun 入门月付", price: "¥9.99 / 月", quota: "100 GB / 月", source: "11 月 23 日 · 用户截图", href: "/blog/xxyun/" },
-  { cycle: "month", name: "环球梯轻享", price: "¥22 / 月", quota: "120 GB / 月", source: "10 月 2 日 · 套餐资料", href: "/blog/huanqiuti/" },
-  { cycle: "once", name: "XXYun 不限时小包", price: "¥66.66 / 次", quota: "500 GB 整包", source: "11 月 23 日 · 用户截图", href: "/blog/xxyun/" },
-  { cycle: "once", name: "环球梯随行包", price: "¥99 / 次", quota: "整包总量未确认", source: "10 月 2 日 · 套餐资料", href: "/blog/huanqiuti/" },
-  { cycle: "year", name: "Lumo Lite", price: "¥119 / 年", quota: "365 GiB 全年", source: "10 月 27 日 · 套餐资料", href: "/blog/lumo/" },
-];
-const checks = [
-  { n: "01", title: "查历史风险", description: "有停服传闻，查公告日期和受影响范围。", href: risk, label: "查风险档案" },
-  { n: "02", title: "算实付和流量", description: "年付看整年总价，也要看流量按月重置还是全年共用。", href: compare, label: "看机场对比" },
-  { n: "03", title: "问清怎么导入订阅", description: "有的套餐只支持专用 App。想用自己的客户端，付款前问清楚。", href: "/editorial-policy/", label: "看核验方法" },
-];
+const records = [...comparison.matchAll(/^\| (\d+) \| \[([^\]]+)\]\((\/blog\/[^)]+)\)[^|]*\| ([^|]+) \| ([^|]+) \| ([^|]+) \| <a href="([^"]+)"[^>]+>([^<]+)<\/a> \|$/gm)]
+  .map(m => ({ name:m[2], href:m[3], price:m[4].trim(), sub:m[5].trim(), pack:m[6].trim(), offer:m[7], label:m[8] }));
+const preview = records.filter(r => /^\d+(?:\.\d+)?\s*元\s*\d+(?:\.\d+)?\s*G(?:B)?\/(?:月|30天)(?:（[^）]+）)?$/i.test(r.price) && Number.parseFloat(r.price)<=20).slice(0,8);
+const posts = (await getCollection("blog")).filter(p => !p.data.pinned && !p.data.noindex && !p.id.startsWith("scamvpn/")).sort((a,b) => (b.data.updatedDate ?? b.data.pubDate).getTime()-(a.data.updatedDate ?? a.data.pubDate).getTime()).slice(0,6);
 const metadata = {
-  title: "机场推荐与套餐对比｜月付、不限时流量和风险档案",
-  description: "按月付、一次性流量包和年付查看机场套餐记录，比较首付款和流量周期。购买或续费前，查看机场风险档案、订阅兼容和核验方法。",
-  keywords: ["机场推荐", "机场套餐对比", "月付机场", "不限时流量", "机场跑路"],
-  canonical: Astro.url.href,
+ title:"机场推荐 2026｜月付、流量包与订阅选购",
+ description:"二毛翻墙机场严选：比较机场入门价格、流量周期、通用订阅和不限时流量包，查看机场评测、官网入口及跑路风险档案。",
+ keywords:["机场推荐","便宜机场","月付机场","不限时流量包","Clash机场","VPN"], canonical:Astro.url.href
 };
 ---
-<BaseLayout metadata={metadata}>
-  <div class="market">
-    <section class="market-hero" aria-labelledby="buy-heading">
-      <div class="hero-main">
-        <h1 id="buy-heading">机场套餐对比</h1>
-        <p class="hero-copy">想先试用，看月付；用得少，看一次性流量包。选年付前，算清一次要付多少。</p>
-        <div class="market-actions">
-          <a class="solid" href="#plan-table">按付款方式选</a>
-          <a class="outline" href={compare}>查看机场总表</a>
-        </div>
+<BaseLayout {metadata}>
+  <div class="directory">
+    <header class="intro">
+      <div>
+        <span class="eyebrow">二毛 · 机场选购</span>
+        <h1>机场推荐与套餐对比</h1>
+        <p>先看预算、流量和订阅格式，再决定买哪一家。</p>
+        <div class="actions"><a class="primary" href={compare}>查看全部 {records.length} 家机场</a><a href={risk}>跑路风险档案 →</a></div>
       </div>
-      <aside class="hero-risk" aria-labelledby="risk-heading">
-        <h2 id="risk-heading">跑路与停服风险档案</h2>
-        <p>官网打不开、订阅更新失败？先查有没有停服公告或其他用户的记录。</p>
-        <a href={risk}>查看风险档案 <span aria-hidden="true">→</span></a>
-      </aside>
+      <div class="index-number"><strong>{records.length}</strong><span>收录机场</span><small>含历史和停止推广记录</small></div>
+    </header>
+    <nav class="paths" aria-label="按选购需求浏览">
+      <a href={compare+"?filter=monthly#当前机场快速筛选"}><strong>20 元内月付</strong><span>按月付款，先从小套餐试起</span></a>
+      <a href={compare+"?filter=pack#当前机场快速筛选"}><strong>不限时流量包</strong><span>按整包流量扣除，适合备用</span></a>
+      <a href={compare+"?filter=subscription#当前机场快速筛选"}><strong>通用订阅</strong><span>优先查看支持第三方客户端的机场</span></a>
+    </nav>
+    <section aria-labelledby="sample-heading">
+      <div class="section-title"><div><h2 id="sample-heading">20 元以内月付套餐</h2><p>从完整汇总表选取部分明确月付记录，价格以结算页为准。</p></div><a href={compare}>完整对比表 →</a></div>
+      <p class="mobile-hint">横向滑动查看订阅、流量包和官网</p><div class="sample-wrap"><table class="sample"><thead><tr><th scope="col">机场</th><th scope="col">套餐记录</th><th scope="col">通用订阅</th><th scope="col">不限时包</th><th scope="col">官网</th></tr></thead>
+      <tbody>{preview.map(r => <tr><th scope="row"><a href={r.href}>{r.name}</a></th><td>{r.price}</td><td class:list={[r.sub==="是"?"yes":r.sub==="否"?"no":""]}>{r.sub}</td><td class:list={[r.pack.startsWith("有")?"yes":r.pack==="无"?"no":""]}>{r.pack}</td><td><a class="buy" href={r.offer} target="_blank" rel="sponsored nofollow noopener">{r.label}</a></td></tr>)}</tbody></table></div>
+      <p class="fineprint">部分官网链接含推广参数。本站保留历史资料，套餐及优惠以服务商当前结算页为准。</p>
     </section>
-
-    <section id="plan-table" class="market-plans" aria-labelledby="plans-heading" data-plan-board>
-      <div class="section-top">
-        <div><h2 id="plans-heading">月付、年付和一次性流量包</h2></div>
-        <p>以下是 2026 年的套餐记录，现价看结算页。</p>
-      </div>
-      <div hidden class="filters" data-plan-filters aria-label="按付款方式筛选">
-        <button type="button" data-cycle="all" aria-pressed="true">全部</button>
-        {cycles.map(c => <button type="button" data-cycle={c.id} aria-pressed="false">{c.name}</button>)}
-      </div>
-      <p class="filter-note" data-filter-note aria-live="polite">共 {records.length} 条套餐记录</p>
-      <ul class="plan-list">
-        {records.map(r => <li data-record={r.cycle} class="plan-row">
-          <div class="plan-name"><span>{cycles.find(c => c.id === r.cycle)?.name}</span><h3>{r.name}</h3></div>
-          <div><span>记录价</span><strong>{r.price}</strong></div>
-          <div><span>流量</span><strong>{r.quota}</strong></div>
-          <div class="plan-source"><span>{r.source}</span><a href={r.href} aria-label={r.name + "：看套餐详情"}>看套餐详情 <span aria-hidden="true">→</span></a></div>
-        </li>)}
-      </ul>
-      <a class="market-text-link" href={compare}>查看完整机场对比表 <span aria-hidden="true">→</span></a>
-    </section>
-
-    <section class="market-check" aria-labelledby="checks-heading">
-      <h2 id="checks-heading">下单前看什么</h2>
-      <div class="checks">
-        {checks.map(c => <article class="check"><span>{c.n}</span><h3>{c.title}</h3><p>{c.description}</p><a href={c.href}>{c.label} <span aria-hidden="true">→</span></a></article>)}
-      </div>
+    <section class="recent" aria-labelledby="recent-heading"><div class="section-title"><h2 id="recent-heading">近期更新</h2><a href="/blog/">全部文章 →</a></div>
+      <div class="articles">{posts.map(p=><article><time datetime={(p.data.updatedDate ?? p.data.pubDate).toISOString().slice(0,10)}>{(p.data.updatedDate ?? p.data.pubDate).toISOString().slice(0,10)}</time><h3><a href={"/blog/"+p.id+"/"}>{p.data.title}</a></h3><p>{p.data.description}</p></article>)}</div>
     </section>
   </div>
-  <BlogListSection
-    posts={regularPosts.slice(0, 6)}
-    featuredPost={featuredPost}
-    showFeatured={true}
-    showMoreLink={true}
-    moreLinkHref="/blog"
-    moreLinkText="查看全部评测"
-    headingTitle="近期机场评测"
-    headingSubtitle=""
-    headingLevel="h2"
-  />
 </BaseLayout>
-
-<script>
-  const board = document.querySelector("[data-plan-board]");
-  const controls = board?.querySelector<HTMLElement>("[data-plan-filters]");
-  const note = board?.querySelector("[data-filter-note]");
-  const rows = board?.querySelectorAll<HTMLElement>("[data-record]");
-  if (controls && rows && note) {
-    controls.hidden = false;
-    controls.addEventListener("click", event => {
-      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-cycle]");
-      if (!button || !controls.contains(button)) return;
-      const key = button.dataset.cycle;
-      controls.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
-      rows.forEach(row => { row.hidden = key !== "all" && row.dataset.record !== key; });
-      const selected = [...rows].filter(row => !row.hidden).length;
-      note.textContent = "显示 " + selected + " 条套餐记录";
-    });
-  }
-</script>
-
 <style>
-  .market{max-width:76rem;margin:auto;padding:clamp(1rem,4vw,3.3rem) clamp(1rem,4vw,2.2rem) 0;--forest:#145744;--pale:#edf7f1;--hair:#bfd8cb;--ink:#183c30}
-  :global([data-theme="dark"]) .market{--forest:#a9e8d0;--pale:#142c25;--hair:#386153;--ink:#d9f1e8}
-  .market-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1rem}
-  .hero-main,.hero-risk{border:1px solid var(--hair);border-radius:1.35rem;padding:clamp(1.4rem,4.5vw,3.8rem);min-width:0}
-  .hero-main{background:var(--pale);color:var(--ink)}
-  .hero-risk{background:var(--card);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-top:.3rem solid var(--forest)}
-  .kicker{font-size:.81rem;font-weight:750;letter-spacing:.095em;color:var(--forest)}
-  h1{font-size:clamp(2.27rem,5.9vw,4.9rem);font-weight:850;letter-spacing:-.045em;line-height:1.08;margin:.7rem 0 1.05rem}
-  h2{font-size:clamp(1.45rem,3vw,2.38rem);line-height:1.22;font-weight:800;margin:.35rem 0 .6rem}
-  .hero-copy,.hero-risk>p:not(.kicker),.section-top>p,.market-check article p{line-height:1.65;max-width:35ch}
-  .hero-risk>p:not(.kicker),.section-top>p,.market-check article p,.filter-note,.plan-row div>span{color:var(--muted-foreground)}
-  .market-actions{display:flex;gap:.63rem;flex-wrap:wrap;margin-top:1.35rem}
-  .market-actions a,.filters button{border-radius:.6rem;padding:.64rem .92rem;border:1px solid var(--hair);font-weight:750}
-  .market-actions .solid,.filters button[aria-pressed="true"]{background:#145744;color:white;border-color:#145744}
-  .market-actions .outline{background:var(--card);color:var(--forest)}
-  .hero-risk a,.market-text-link,.market-check a,.plan-source a{display:inline-block;color:var(--forest);font-weight:730;text-decoration:underline;text-underline-offset:.23em}
-  .hero-risk a,.market-text-link,.market-check a{margin-top:1rem}
-  .market-plans,.market-check{margin-top:clamp(2rem,6vw,4.3rem);scroll-margin-top:5rem}
-  .section-top{display:flex;justify-content:space-between;gap:1rem;align-items:end}
-  .filters:not([hidden]){display:flex;gap:.44rem;flex-wrap:wrap;margin:1rem 0 .55rem}
-  .filters button{background:var(--card);cursor:pointer;padding:.48rem .8rem}
-  .filter-note{font-size:.88rem;margin:.6rem 0}
-  .plan-list{border:1px solid var(--hair);background:var(--card);border-radius:1.1rem;padding:.25rem 1rem}
-  .plan-row:not([hidden]){display:grid;grid-template-columns:1.55fr .85fr 1.02fr 1.35fr;gap:.6rem;align-items:center;padding:.8rem .15rem}
-  .plan-row:not(:last-child){border-bottom:1px solid var(--hair)}
-  .plan-row div>span{display:block;font-size:.8rem;margin-bottom:.2rem}
-  .plan-row h3,.check h3{font-weight:770;font-size:1.06rem}
-  .plan-row .plan-source a span,.market-check a span{display:inline}
-  .checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1rem}
-  .check{border-top:2px solid var(--hair);padding:.92rem .4rem .3rem}
-  .check>span{color:var(--forest);font-size:.85rem;font-weight:800}
-  .check h3{margin:.25rem 0}
-  @media(max-width:680px){
-    .market-hero{grid-template-columns:1fr}
-    .section-top{display:block}
-    .plan-row:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
-    .plan-name,.plan-source{grid-column:1/-1}
-    .plan-source{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
-    .checks{grid-template-columns:1fr}
-  }
+  .directory{width:min(100% - 2rem,71rem);margin:0 auto;padding:2rem 0 4rem;--accent:#145744;--soft:#edf7f1;--line:#cfdfd6}
+  :global([data-theme="dark"]) .directory{--accent:#a9e8d0;--soft:#142c25;--line:#36544b}
+  .intro{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:clamp(1.3rem,4vw,2.8rem)}
+  .eyebrow{font-size:.85rem;font-weight:700;color:var(--accent);letter-spacing:.06em}
+  h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;font-weight:800;margin:.55rem 0 .85rem;letter-spacing:-.035em}
+  .intro p,.section-title p,.fineprint,.articles p,.paths span{color:var(--muted-foreground);font-size:.92rem;line-height:1.65}
+  .actions{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:1.2rem;font-size:.95rem;font-weight:650;color:var(--accent)}
+  .actions .primary{background:#145744;color:white;padding:.75rem 1rem;border-radius:7px}
+  .index-number{display:grid;text-align:center;min-width:9rem;line-height:1.35;padding-left:1.1rem;border-left:1px solid var(--line)}
+  .index-number strong{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .index-number small{font-size:.7rem;color:var(--muted-foreground)}
+  .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0 2rem}
+  .paths a{display:grid;gap:.3rem;border:1px solid var(--border);background:var(--card);border-radius:10px;padding:.85rem 1rem;transition:border-color .15s}
+  .paths a:hover{border-color:var(--accent)}
+  .paths strong{color:var(--accent);font-size:1.03rem}
+  .section-title{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem}
+  .section-title h2{font-size:1.45rem;font-weight:800}.section-title>a{color:var(--accent);white-space:nowrap;font-size:.9rem;font-weight:700}
+  .mobile-hint{display:none}
+  .sample-wrap{border:1px solid var(--border);border-radius:10px;overflow:auto;background:var(--card)}
+  .sample{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.9rem}.sample th,.sample td{text-align:left;padding:.7rem .85rem;border-bottom:1px solid var(--border)}.sample thead{background:var(--muted)}.sample tbody tr:last-child>*{border:0}.sample tbody th{font-weight:700;color:var(--accent)}
+  .buy{display:inline-block;border:1px solid var(--line);color:var(--accent);padding:.25rem .55rem;border-radius:5px;font-size:.83rem;font-weight:650}
+  .yes{color:#15724f;font-weight:700}.no{color:#ac3434;font-weight:700}:global([data-theme="dark"]) .yes{color:#85dcb0}:global([data-theme="dark"]) .no{color:#f0a2a2}
+  .fineprint{font-size:.78rem;margin-top:.55rem}
+  .recent{margin-top:2rem}.articles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .articles article{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:1rem}.articles time{font-size:.76rem;color:var(--muted-foreground)}.articles h3{font-weight:700;margin:.25rem 0 .45rem;line-height:1.42}.articles h3 a:hover{text-decoration:underline}.articles p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  @media(max-width:640px){.directory{padding:1rem 0 2rem}.intro{align-items:flex-start}.index-number{display:none}.paths{grid-template-columns:1fr;gap:.4rem}.paths a{grid-template-columns:7.5rem 1fr;align-items:center}.paths span{font-size:.8rem}.section-title{align-items:flex-start}.mobile-hint{display:block;color:var(--muted-foreground);font-size:.8rem;margin:0 0 .4rem}.sample th,.sample td{padding:.55rem}.sample tbody th,.sample thead th:first-child{position:sticky;left:0;background:var(--card);z-index:1}.sample thead th:first-child{background:var(--muted)}.articles{grid-template-columns:1fr}.section-title h2{font-size:1.2rem}}
 </style>

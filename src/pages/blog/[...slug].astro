@@ -13,6 +13,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const isDirectory = post.id === "vpn-recommendation";
+const isAirport = !isDirectory && (post.data.tags ?? []).includes("机场推荐") && !post.id.startsWith("scamvpn/");
 const { Content, headings, remarkPluginFrontmatter } = await render(post);
 const { title, description, pubDate, updatedDate, author, image, tags, noindex } = post.data;
 
@@ -58,7 +60,7 @@ const metadata = {
         }}
     />
     <section class="relative px-4 py-8 sm:px-6 lg:px-8 md:py-12">
-        <div class="relative mx-auto max-w-3xl">
+        <div class:list={["relative mx-auto", isDirectory ? "max-w-6xl directory-view" : "max-w-3xl"]}>
             <nav aria-label="面包屑" class="mb-6 text-sm text-muted-foreground">
                 <a href="/" class="text-primary hover:underline">首页</a>
                 <span aria-hidden="true"> / </span>
@@ -66,11 +68,12 @@ const metadata = {
                 <span aria-hidden="true"> / </span>
                 <span aria-current="page">{title}</span>
             </nav>
-            <div class="mb-10 text-center">
+            <div class:list={[isDirectory ? "mb-4" : "mb-10 text-center"]}>
                 <p
                     class="text-sm font-semibold tracking-wide text-primary uppercase"
                 >
                     {formattedDate} • {author}
+                    {updatedDate && updatedDate.getTime() !== pubDate.getTime() && (` • 更新于 ${updatedDate.toLocaleDateString("zh-CN")}`)}
                     {readingTime && ` • ${readingTime}`}
                 </p>
                 <h1
@@ -92,7 +95,7 @@ const metadata = {
                 )
             }
 
-            {articleHeadings.length >= 3 && (
+            {!isDirectory && articleHeadings.length >= 3 && (
                 <nav aria-label="文章目录" class="mb-8 rounded-xl border border-border bg-muted p-4 sm:p-6">
                     <h2 class="mb-3 font-semibold">本文目录</h2>
                     <ul class="space-y-2">
@@ -102,6 +105,12 @@ const metadata = {
                     </ul>
                 </nav>
             )}
+            {isDirectory && <div class="directory-controls" data-directory-controls hidden>
+              <label>查找机场<input type="search" placeholder="输入机场名称" data-airport-search /></label>
+              <label>套餐筛选<select data-airport-filter><option value="all">全部</option><option value="monthly">明确月付 ≤ 20 元</option><option value="pack">不限时流量包</option><option value="subscription">支持通用订阅</option></select></label>
+              <button type="button" data-airport-reset>重置</button><span data-airport-count aria-live="polite"></span>
+            </div>}
+            {isAirport && <aside class="airport-back"><a href="/blog/vpn-recommendation/">机场套餐总表</a> · <a href="/blog/scamvpn/%E6%B1%87%E6%80%BB/">跑路风险档案</a></aside>}
             <div
                 class="article-content prose prose-lg dark:prose-invert mx-auto prose-h1:hidden prose-headings:text-foreground prose-a:text-primary hover:prose-a:underline prose-p:text-muted-foreground prose-strong:text-foreground prose-li:text-muted-foreground prose-code:text-primary prose-th:text-foreground prose-td:text-foreground"
             >
@@ -110,8 +119,56 @@ const metadata = {
         </div>
     </section>
 </BaseLayout>
+<script>
+  const controls=document.querySelector<HTMLElement>("[data-directory-controls]");
+  const content=document.querySelector<HTMLElement>(".directory-view .article-content");
+  const table=content?.querySelector("table");
+  if(controls && content && table){
+    const search=controls.querySelector<HTMLInputElement>("[data-airport-search]")!;
+    const select=controls.querySelector<HTMLSelectElement>("[data-airport-filter]")!;
+    const count=controls.querySelector<HTMLElement>("[data-airport-count]")!;
+    const rows=[...table.querySelectorAll<HTMLTableRowElement>("tbody tr")];
+    const wrapper=document.createElement("div");wrapper.className="directory-scroll";wrapper.tabIndex=0;wrapper.setAttribute("aria-label","机场套餐比较表，横向滚动查看全部列");
+    table.before(wrapper);wrapper.append(table);
+    const hint=document.createElement("p");hint.className="directory-scroll-hint";hint.textContent="横向滑动查看订阅、流量包和官网";wrapper.before(hint);
+    for(const row of rows) for(const [index,yes,no] of [[3,"是","否"],[4,"有","无"]] as const){const c=row.cells[index];const v=c?.textContent?.trim()??"";if(v.startsWith(yes)) c.classList.add("status-yes");else if(v.startsWith(no))c.classList.add("status-no");}
+    const monthly=(s:string)=>/^\d+(?:\.\d+)?\s*元\s*\d+(?:\.\d+)?\s*G(?:B)?\/(?:月|30天)(?:（[^）]+）)?$/i.test(s) && Number.parseFloat(s)<=20;
+    const filter=()=>{
+      const q=search.value.trim().toLocaleLowerCase();let shown=0;
+      for(const row of rows){
+        const cells=[...row.cells].map(c=>c.textContent?.trim()??"");
+        const match=(!q||cells[1]?.toLocaleLowerCase().includes(q)) && (select.value==="all" || (select.value==="monthly" && monthly(cells[2])) || (select.value==="pack" && cells[4]?.startsWith("有")) || (select.value==="subscription" && cells[3]==="是"));
+        row.hidden=!match;if(match) shown++;
+      }
+      count.textContent=`显示 ${shown} / ${rows.length} 家`;
+    };
+    const initial=new URLSearchParams(location.search).get("filter");
+    if(initial && [...select.options].some(o=>o.value===initial)) select.value=initial;
+    controls.hidden=false;search.addEventListener("input",filter);select.addEventListener("change",filter);
+    controls.querySelector("[data-airport-reset]")?.addEventListener("click",()=>{search.value="";select.value="all";filter();search.focus();});filter();
+  }
+</script>
 
 <style>
+    .directory-controls:not([hidden]){display:flex;align-items:end;gap:.6rem;flex-wrap:wrap;background:var(--card);padding:.8rem;border:1px solid var(--border);border-radius:8px;margin-bottom:1rem}
+    .directory-controls label{display:grid;gap:.3rem;font-size:.8rem;font-weight:650}
+    .directory-controls input,.directory-controls select,.directory-controls button{padding:.52rem .7rem;border:1px solid var(--border);border-radius:5px;background:var(--background);font:inherit;color:var(--foreground);min-height:2.3rem}
+    .directory-controls span{font-size:.85rem;color:var(--muted-foreground);margin-left:auto;padding:.5rem}
+    .directory-view :global(.article-content){max-width:none}
+    .directory-view :global(.directory-scroll){overflow-x:auto;border:1px solid var(--border);border-radius:9px}
+    .directory-view :global(table){width:100%;margin:0;white-space:nowrap;font-size:.9rem;line-height:1.45}
+    .directory-view :global(th),.directory-view :global(td){padding:.65rem .7rem;vertical-align:middle}
+    .directory-view :global(thead){background:var(--muted)}
+    .directory-view :global(tbody tr[hidden]){display:none!important}
+    .directory-view :global(tbody tr:nth-child(even)){background:var(--muted)}
+    .directory-view :global(td:last-child a){display:inline-block;padding:.3rem .55rem;text-decoration:none;border:1px solid var(--border);border-radius:5px;white-space:nowrap;font-size:.82rem}
+    .directory-view :global(td:nth-child(3)){white-space:normal;min-width:10rem}
+    .directory-view :global(td:nth-child(2)){font-weight:700}
+    .directory-view :global(.status-yes){color:#15724f;font-weight:700}.directory-view :global(.status-no){color:#ac3434;font-weight:700}
+    :global([data-theme="dark"]) .directory-view :global(.status-yes){color:#85dcb0}:global([data-theme="dark"]) .directory-view :global(.status-no){color:#f0a2a2}
+    .directory-view :global(.directory-scroll-hint){display:none}
+    .airport-back{margin:0 0 1rem;padding:.7rem .9rem;border:1px solid var(--border);border-radius:6px;color:var(--primary);font-size:.9rem}
+    @media(max-width:640px){.directory-controls label:first-child{width:100%}.directory-controls span{margin-left:0}.directory-view :global(td),.directory-view :global(th){padding:.5rem .45rem}.directory-view :global(td:first-child),.directory-view :global(th:first-child){display:none}.directory-view :global(td:nth-child(2)),.directory-view :global(th:nth-child(2)){position:sticky;left:0;background:var(--card);box-shadow:1px 0 var(--border);max-width:7rem;min-width:7rem;white-space:normal;overflow-wrap:anywhere}.directory-view :global(.directory-scroll-hint){display:block;font-size:.8rem;color:var(--muted-foreground);margin:.3rem 0 .5rem}.directory-view h1{font-size:1.65rem}}
     .article-content :global(h2[id]),
     .article-content :global(h3[id]) {
         scroll-margin-top: 6rem;
