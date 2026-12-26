@@ -2,11 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import comparison from "../content/blog/vpn-recommendation.md?raw";
+import { parseAirportDirectory, matchesAirportFilter, classifyMonthly } from "../utils/airport-directory.mjs";
 const compare = "/blog/vpn-recommendation/";
 const risk = "/blog/scamvpn/%E6%B1%87%E6%80%BB/";
-const records = [...comparison.matchAll(/^\| (\d+) \| \[([^\]]+)\]\((\/blog\/[^)]+)\)[^|]*\| ([^|]+) \| ([^|]+) \| ([^|]+) \| <a href="([^"]+)"[^>]+>([^<]+)<\/a> \|$/gm)]
-  .map(m => ({ name:m[2], href:m[3], price:m[4].trim(), sub:m[5].trim(), pack:m[6].trim(), offer:m[7], label:m[8] }));
-const preview = records.filter(r => /^\d+(?:\.\d+)?\s*元\s*\d+(?:\.\d+)?\s*G(?:B)?\/(?:月|30天)(?:（[^）]+）)?$/i.test(r.price) && Number.parseFloat(r.price)<=20).slice(0,8);
+const records = parseAirportDirectory(comparison);
+const verified = records.filter(r => matchesAirportFilter(r, "monthly"));
+const preview = [...verified, ...records.filter(r => classifyMonthly(r.price) === "record")].slice(0,8);
 const posts = (await getCollection("blog")).filter(p => !p.data.pinned && !p.data.noindex && !p.id.startsWith("scamvpn/")).sort((a,b) => (b.data.updatedDate ?? b.data.pubDate).getTime()-(a.data.updatedDate ?? a.data.pubDate).getTime()).slice(0,6);
 const metadata = {
  title:"机场推荐 2026｜月付、流量包与订阅选购",
@@ -26,15 +27,15 @@ const metadata = {
       <div class="index-number"><strong>{records.length}</strong><span>收录机场</span><small>含历史和停止推广记录</small></div>
     </header>
     <nav class="paths" aria-label="按选购需求浏览">
-      <a href={compare+"?filter=monthly#当前机场快速筛选"}><strong>20 元内月付</strong><span>按月付款，先从小套餐试起</span></a>
-      <a href={compare+"?filter=pack#当前机场快速筛选"}><strong>不限时流量包</strong><span>按整包流量扣除，适合备用</span></a>
+      <a href={compare+"?filter=monthly#当前机场快速筛选"}><strong>20 元内月付</strong><span>官网已核对的月付，先小额试用</span></a>
+      <a href={compare+"?filter=pack#当前机场快速筛选"}><strong>不限时流量包</strong><span>官网已核对的整包流量，适合备用</span></a>
       <a href={compare+"?filter=subscription#当前机场快速筛选"}><strong>通用订阅</strong><span>优先查看支持第三方客户端的机场</span></a>
     </nav>
     <section aria-labelledby="sample-heading">
-      <div class="section-title"><div><h2 id="sample-heading">20 元以内月付套餐</h2><p>从完整汇总表选取部分明确月付记录，价格以结算页为准。</p></div><a href={compare}>完整对比表 →</a></div>
+      <div class="section-title"><div><h2 id="sample-heading">20 元以内月付套餐</h2><p>先列官网已核对的月付，再列未重新核价的档案记录。</p></div><a href={compare}>完整对比表 →</a></div>
       <p class="mobile-hint">横向滑动查看订阅、流量包和官网</p><div class="sample-wrap"><table class="sample"><thead><tr><th scope="col">机场</th><th scope="col">套餐记录</th><th scope="col">通用订阅</th><th scope="col">不限时包</th><th scope="col">官网</th></tr></thead>
-      <tbody>{preview.map(r => <tr><th scope="row"><a href={r.href}>{r.name}</a></th><td>{r.price}</td><td class:list={[r.sub==="是"?"yes":r.sub==="否"?"no":""]}>{r.sub}</td><td class:list={[r.pack.startsWith("有")?"yes":r.pack==="无"?"no":""]}>{r.pack}</td><td><a class="buy" href={r.offer} target="_blank" rel="sponsored nofollow noopener">{r.label}</a></td></tr>)}</tbody></table></div>
-      <p class="fineprint">部分官网链接含推广参数。本站保留历史资料，套餐及优惠以服务商当前结算页为准。</p>
+      <tbody>{preview.map(r => <tr><th scope="row"><a href={r.href}>{r.name}</a></th><td>{r.price}{classifyMonthly(r.price)==="record" && <small class="record-label">资料价</small>}</td><td class:list={[r.sub==="是"?"yes":r.sub==="否"?"no":""]}>{r.sub}</td><td class:list={[r.pack.startsWith("有")?"yes":r.pack==="无"?"no":""]}>{r.pack}</td><td><a class="buy" href={r.offer} target="_blank" rel="sponsored nofollow noopener">{r.label}</a></td></tr>)}</tbody></table></div>
+      <p class="fineprint">已核价 {verified.length} 家。<a href={compare+"?filter=monthly-records#当前机场快速筛选"}>查看其他月付资料</a> · 以结算页为准。部分官网链接含推广参数。</p>
     </section>
     <section class="recent" aria-labelledby="recent-heading"><div class="section-title"><h2 id="recent-heading">近期更新</h2><a href="/blog/">全部文章 →</a></div>
       <div class="articles">{posts.map(p=><article><time datetime={(p.data.updatedDate ?? p.data.pubDate).toISOString().slice(0,10)}>{(p.data.updatedDate ?? p.data.pubDate).toISOString().slice(0,10)}</time><h3><a href={"/blog/"+p.id+"/"}>{p.data.title}</a></h3><p>{p.data.description}</p></article>)}</div>
@@ -64,7 +65,7 @@ const metadata = {
   .sample{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.9rem}.sample th,.sample td{text-align:left;padding:.7rem .85rem;border-bottom:1px solid var(--border)}.sample thead{background:var(--muted)}.sample tbody tr:last-child>*{border:0}.sample tbody th{font-weight:700;color:var(--accent)}
   .buy{display:inline-block;border:1px solid var(--line);color:var(--accent);padding:.25rem .55rem;border-radius:5px;font-size:.83rem;font-weight:650}
   .yes{color:#15724f;font-weight:700}.no{color:#ac3434;font-weight:700}:global([data-theme="dark"]) .yes{color:#85dcb0}:global([data-theme="dark"]) .no{color:#f0a2a2}
-  .fineprint{font-size:.78rem;margin-top:.55rem}
+  .fineprint{font-size:.78rem;margin-top:.55rem}.fineprint a{color:var(--accent);text-decoration:underline}.record-label{display:block;color:var(--muted-foreground);font-size:.74rem;line-height:1.3;margin-top:.15rem}
   .recent{margin-top:2rem}.articles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
   .articles article{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:1rem}.articles time{font-size:.76rem;color:var(--muted-foreground)}.articles h3{font-weight:700;margin:.25rem 0 .45rem;line-height:1.42}.articles h3 a:hover{text-decoration:underline}.articles p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   @media(max-width:640px){.directory{padding:1rem 0 2rem}.intro{align-items:flex-start}.index-number{display:none}.paths{grid-template-columns:1fr;gap:.4rem}.paths a{grid-template-columns:7.5rem 1fr;align-items:center}.paths span{font-size:.8rem}.section-title{align-items:flex-start}.mobile-hint{display:block;color:var(--muted-foreground);font-size:.8rem;margin:0 0 .4rem}.sample th,.sample td{padding:.55rem}.sample tbody th,.sample thead th:first-child{position:sticky;left:0;background:var(--card);z-index:1}.sample thead th:first-child{background:var(--muted)}.articles{grid-template-columns:1fr}.section-title h2{font-size:1.2rem}}

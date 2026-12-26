@@ -107,11 +107,12 @@ const metadata = {
             )}
             {isDirectory && <div class="directory-controls" data-directory-controls hidden>
               <label>查找机场<input type="search" placeholder="输入机场名称" data-airport-search /></label>
-              <label>套餐筛选<select data-airport-filter><option value="all">全部</option><option value="monthly">明确月付 ≤ 20 元</option><option value="pack">不限时流量包</option><option value="subscription">支持通用订阅</option></select></label>
+              <label>套餐筛选<select data-airport-filter><option value="all">全部</option><option value="monthly">官网核对：月付 ≤ 20 元</option><option value="monthly-records">月付 ≤ 20 元（含资料价）</option><option value="pack">官网核对：不限时流量包</option><option value="pack-records">不限时流量包（含资料）</option><option value="subscription">支持通用订阅</option></select></label>
               <button type="button" data-airport-reset>重置</button><span data-airport-count aria-live="polite"></span>
             </div>}
             {isAirport && <aside class="airport-back"><a href="/blog/vpn-recommendation/">机场套餐总表</a> · <a href="/blog/scamvpn/%E6%B1%87%E6%80%BB/">跑路风险档案</a></aside>}
             <div
+                data-review-tables={["cocoduck", "civetnet-airport"].includes(post.id) ? "true" : undefined}
                 class="article-content prose prose-lg dark:prose-invert mx-auto prose-h1:hidden prose-headings:text-foreground prose-a:text-primary hover:prose-a:underline prose-p:text-muted-foreground prose-strong:text-foreground prose-li:text-muted-foreground prose-code:text-primary prose-th:text-foreground prose-td:text-foreground"
             >
                 <Content />
@@ -120,6 +121,7 @@ const metadata = {
     </section>
 </BaseLayout>
 <script>
+  import { matchesAirportFilter } from "../../utils/airport-directory.mjs";
   const controls=document.querySelector<HTMLElement>("[data-directory-controls]");
   const content=document.querySelector<HTMLElement>(".directory-view .article-content");
   const table=content?.querySelector("table");
@@ -132,12 +134,11 @@ const metadata = {
     table.before(wrapper);wrapper.append(table);
     const hint=document.createElement("p");hint.className="directory-scroll-hint";hint.textContent="横向滑动查看订阅、流量包和官网";wrapper.before(hint);
     for(const row of rows) for(const [index,yes,no] of [[3,"是","否"],[4,"有","无"]] as const){const c=row.cells[index];const v=c?.textContent?.trim()??"";if(v.startsWith(yes)) c.classList.add("status-yes");else if(v.startsWith(no))c.classList.add("status-no");}
-    const monthly=(s:string)=>/^\d+(?:\.\d+)?\s*元\s*\d+(?:\.\d+)?\s*G(?:B)?\/(?:月|30天)(?:（[^）]+）)?$/i.test(s) && Number.parseFloat(s)<=20;
     const filter=()=>{
       const q=search.value.trim().toLocaleLowerCase();let shown=0;
       for(const row of rows){
         const cells=[...row.cells].map(c=>c.textContent?.trim()??"");
-        const match=(!q||cells[1]?.toLocaleLowerCase().includes(q)) && (select.value==="all" || (select.value==="monthly" && monthly(cells[2])) || (select.value==="pack" && cells[4]?.startsWith("有")) || (select.value==="subscription" && cells[3]==="是"));
+        const match=(!q||cells[1]?.toLocaleLowerCase().includes(q)) && matchesAirportFilter({price:cells[2]??"",sub:cells[3]??"",pack:cells[4]??""},select.value);
         row.hidden=!match;if(match) shown++;
       }
       count.textContent=`显示 ${shown} / ${rows.length} 家`;
@@ -146,6 +147,13 @@ const metadata = {
     if(initial && [...select.options].some(o=>o.value===initial)) select.value=initial;
     controls.hidden=false;search.addEventListener("input",filter);select.addEventListener("change",filter);
     controls.querySelector("[data-airport-reset]")?.addEventListener("click",()=>{search.value="";select.value="all";filter();search.focus();});filter();
+  }
+  for(const table of document.querySelectorAll<HTMLTableElement>(".directory-view .article-content > table, .article-content[data-review-tables] table")){
+    const wrapper=document.createElement("div");
+    wrapper.className="review-table-scroll";
+    wrapper.tabIndex=0;
+    wrapper.setAttribute("aria-label","套餐表，可横向滚动");
+    table.before(wrapper);wrapper.append(table);
   }
 </script>
 
@@ -167,6 +175,8 @@ const metadata = {
     .directory-view :global(.status-yes){color:#15724f;font-weight:700}.directory-view :global(.status-no){color:#ac3434;font-weight:700}
     :global([data-theme="dark"]) .directory-view :global(.status-yes){color:#85dcb0}:global([data-theme="dark"]) .directory-view :global(.status-no){color:#f0a2a2}
     .directory-view :global(.directory-scroll-hint){display:none}
+    .article-content :global(.review-table-scroll){max-width:100%;overflow-x:auto;margin:1rem 0;border:1px solid var(--border);border-radius:8px}
+    .article-content :global(.review-table-scroll table){margin:0;min-width:28rem}
     .airport-back{margin:0 0 1rem;padding:.7rem .9rem;border:1px solid var(--border);border-radius:6px;color:var(--primary);font-size:.9rem}
     @media(max-width:640px){.directory-controls label:first-child{width:100%}.directory-controls span{margin-left:0}.directory-view :global(td),.directory-view :global(th){padding:.5rem .45rem}.directory-view :global(td:first-child),.directory-view :global(th:first-child){display:none}.directory-view :global(td:nth-child(2)),.directory-view :global(th:nth-child(2)){position:sticky;left:0;background:var(--card);box-shadow:1px 0 var(--border);max-width:7rem;min-width:7rem;white-space:normal;overflow-wrap:anywhere}.directory-view :global(.directory-scroll-hint){display:block;font-size:.8rem;color:var(--muted-foreground);margin:.3rem 0 .5rem}.directory-view h1{font-size:1.65rem}}
     .article-content :global(h2[id]),
