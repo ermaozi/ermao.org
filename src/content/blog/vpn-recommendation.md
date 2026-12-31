@@ -58,45 +58,45 @@ tags:
 | 36 | [Lumo](/blog/lumo/) | 119元/年365GiB/年；29元/月150GiB/月（资料价） | 需核客户端版本 | 未确认 | <a href="https://s1.lumo-invite.com/sign-up/?code=Duy8hdoL" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
 | 37 | [跨界云](/blog/kuajiecloud-airport/) | 20元 120GB/月 | 是 | 无 | <a href="https://vipermaozi.kuajieaff.com/#/?code=lPz0u1LR" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
 | 38 | [榴莲云](/blog/liulianyun/) 新上 | 24元 140GB/月；96元/年，60GB/月 | 是 | 有 | <a href="https://ermaozi01.liulianyunaff.com/#/?code=CqEkCAgo" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 39 | [山水云](/blog/山水云/) | 14.99元 100G/月 | 是 | 有 | <a href="https://ss2.byvvcsx.com/#/register?code=zQA4TyPT" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 40 | [光年梯](/blog/光年梯/) | 18元 110G/月 | 否 | 无 | <a href="https://ermaozi02.gntvipaff.cc/#/?code=FSEQIfPr" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 41 | [神行加速](/blog/shenxing/) 新上 | 96元/年，60GB/月；23元120GB/月 | 否 | 无 | <a href="https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 42 | [云图高速](/blog/yuntu-airport/) 新上 | 25元 150GB/月 | 是 | 有 | <a href="https://super.yuntujc.cc/#/register?code=8YGrHaR5" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 43 | [秒秒云](/blog/miaomiaoyun-airport/) | 14元 128GB/月 | 是 | 有 | <a href="https://dl2.mmy8.com/#/register?code=jcr5CpCT" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 44 | [隐形人](/blog/invisible-airport/) | 24元 144GB/月 | 是 | 有 | <a href="https://varnexa.invisibleaff.com/#/?code=8q7IHM5V" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 45 | [Firefly](/blog/firefly-airport/) | 96元 60GB/月（年付） | 否 | 有 | <a href="https://ermaozi01.fireflyaff.com/#/?code=BUtf2Bj2" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 46 | [梦想云](/blog/梦想云/) | 8.8元 100GB/月 | 否 | 无 | <a href="https://gx.dreamcl.sbs/#/register?code=GFUAEweX" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 47 | [二猫云](/blog/ermaoyun/) | 16元 100G/月 | 否 | 有 | <a href="https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 48 | [一翻云](/blog/一翻云/) | 30元 150G/月 | 否 | 有 | <a href="https://ermaozi.yifanaff.com/#/register?code=wQxPnuZv" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 49 | [寰宇云](/blog/huanyuyun/) | 18元 150GB/月 | 是 | 有 | <a href="https://hyy888.cc/#/register?code=W82s7u2a" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 50 | [superbiu](/blog/superbiu/) | 14元 50GB/月 | 否 | 无 | <a href="https://biubiux.online/#/register?code=BasmsULb" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 51 | [浪网](/blog/wangwang-airport/) | 30元 150GB/月 | 否 | 有 | <a href="https://ermaozi01.wavenetaff.com/#/?code=hghwewpc" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 52 | [可信云](/blog/kexinyun/) | 9元 45GB/月 | 否 | 有 | <a href="https://ermaozi01.kosingaff.com/#/register?code=aG3TCu1y" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 53 | [sogo云](/blog/sogoyun/) | 20元 150G/月 | 否 | 有 | <a href="https://ermaozi.sogoaff.com/#/login?code=yxneZJKR" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 54 | [边缘节点](/blog/bianyuanjiedian/) | 9元/月(年付45G) | 否 | 有 | <a href="https://ermaozi.edgenovaaff.cc/#/register?code=oErRsBNy" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 55 | [掌中世界](/blog/掌中世界/) | 27元 150GB/月 | 否 | 有 | <a href="https://qq.zjs2025.com/user/register?code=S74QiRGN" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 56 | [光速云](/blog/光速云/) | 99元 59GB/年 | 否 | 有 | <a href="https://ermaozi01.gsyvipaff.com/#/?code=d1eMb3ku" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 39 | [暮光加速](/blog/twilight-airport/) | 20元 120GB/月 | 是 | 有 | <a href="https://ermaozi01.twilightaff.com/#/?code=4lhDLNFL" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 40 | [山水云](/blog/山水云/) | 14.99元 100G/月 | 是 | 有 | <a href="https://ss2.byvvcsx.com/#/register?code=zQA4TyPT" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 41 | [光年梯](/blog/光年梯/) | 18元 110G/月 | 否 | 无 | <a href="https://ermaozi02.gntvipaff.cc/#/?code=FSEQIfPr" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 42 | [神行加速](/blog/shenxing/) 新上 | 96元/年，60GB/月；23元120GB/月 | 否 | 无 | <a href="https://ermaozi01.shenxingaff.com/#/?code=5qNkAEW4" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 43 | [云图高速](/blog/yuntu-airport/) 新上 | 25元 150GB/月 | 是 | 有 | <a href="https://super.yuntujc.cc/#/register?code=8YGrHaR5" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 44 | [秒秒云](/blog/miaomiaoyun-airport/) | 14元 128GB/月 | 是 | 有 | <a href="https://dl2.mmy8.com/#/register?code=jcr5CpCT" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 45 | [隐形人](/blog/invisible-airport/) | 24元 144GB/月 | 是 | 有 | <a href="https://varnexa.invisibleaff.com/#/?code=8q7IHM5V" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 46 | [Firefly](/blog/firefly-airport/) | 96元 60GB/月（年付） | 否 | 有 | <a href="https://ermaozi01.fireflyaff.com/#/?code=BUtf2Bj2" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 47 | [梦想云](/blog/梦想云/) | 8.8元 100GB/月 | 否 | 无 | <a href="https://gx.dreamcl.sbs/#/register?code=GFUAEweX" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 48 | [二猫云](/blog/ermaoyun/) | 16元 100G/月 | 否 | 有 | <a href="https://v01.2maoyunaff.cc/#/register?code=6n2UaV1A" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 49 | [一翻云](/blog/一翻云/) | 30元 150G/月 | 否 | 有 | <a href="https://ermaozi.yifanaff.com/#/register?code=wQxPnuZv" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 50 | [寰宇云](/blog/huanyuyun/) | 18元 150GB/月 | 是 | 有 | <a href="https://hyy888.cc/#/register?code=W82s7u2a" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 51 | [superbiu](/blog/superbiu/) | 14元 50GB/月 | 否 | 无 | <a href="https://biubiux.online/#/register?code=BasmsULb" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 52 | [浪网](/blog/wangwang-airport/) | 30元 150GB/月 | 否 | 有 | <a href="https://ermaozi01.wavenetaff.com/#/?code=hghwewpc" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 53 | [可信云](/blog/kexinyun/) | 9元 45GB/月 | 否 | 有 | <a href="https://ermaozi01.kosingaff.com/#/register?code=aG3TCu1y" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 54 | [sogo云](/blog/sogoyun/) | 20元 150G/月 | 否 | 有 | <a href="https://ermaozi.sogoaff.com/#/login?code=yxneZJKR" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 55 | [边缘节点](/blog/bianyuanjiedian/) | 9元/月(年付45G) | 否 | 有 | <a href="https://ermaozi.edgenovaaff.cc/#/register?code=oErRsBNy" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 56 | [掌中世界](/blog/掌中世界/) | 27元 150GB/月 | 否 | 有 | <a href="https://qq.zjs2025.com/user/register?code=S74QiRGN" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 57 | [光速云](/blog/光速云/) | 99元 59GB/年 | 否 | 有 | <a href="https://ermaozi01.gsyvipaff.com/#/?code=d1eMb3ku" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
 
 <details data-airport-archive class="directory-archive">
-<summary>暂未核实及其他入口（13 家）</summary>
+<summary>暂未核实及其他入口（12 家）</summary>
 
 下列记录供查阅，不列入当前优先推荐。未能核实不代表服务停止；购买前请自行确认。
 
 | 编号 | 名称与详情 | 套餐金额与周期 | 通用订阅 | 不限时套餐 | 官网 |
 | ---: | --- | --- | :---: | :---: | --- |
-| 57 | [迅达](/blog/迅达/) | 15元 120G/月 | 否 | 无 | <a href="https://sulianproxy.com/register?code=bXIAotbG" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 58 | [唯兔云](/blog/唯兔云/) | 79.9元 45GB/年（历史资料，现价未确认） | 否 | 历史资料有，当前未确认 | <a href="https://a01.v2cvipaff.cc/#/?code=iaD6AgSx" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 59 | [Danke](/blog/danke/) | 已停止推广 | — | — | <a href="https://goflybit.com/#/register?code=7h1NCdM7" rel="sponsored nofollow noopener" target="_blank">前往 FlyBit</a> |
-| 60 | [CyberGuard](/blog/cyberguard/) | 18元 100G/月 | 否 | 有 | <a href="https://www.cyberguard.best/#/register?code=yoyUW3R9" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 61 | [白羊星](/blog/白羊星/) | 12元 100G/月 | 否 | 有 | <a href="https://baiyangxi.com/#/register?code=gelkjfjz" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 62 | [瞬云](/blog/瞬云/) | 8.25元 59G/月 | 是 | 无 | <a href="https://ddd.jichang.best" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 63 | [ssone](/blog/ssone/) | 15元 128GB/月（历史资料，现价未确认） | 否 | 有 | <a href="https://www.flybit6202.com/#/register?code=MmE2PsQJ" rel="sponsored nofollow noopener" target="_blank">前往 FlyBit</a> |
-| 64 | [99吧](/blog/99吧/) | 9.9元 70GB/月 | 否 | 有 | <a href="https://99vpn.bar/#/register?code=qzpkbzHF" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 65 | [Aladdin](/blog/aladdin/) | 30元 390G/半年 | 否 | 无 | <a href="https://short.thisgourl.xyz/#/register?code=tvLw0oMj" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 66 | [好鸭云](/blog/好鸭云/) | 12元 100G/月 | 否 | 无 | <a href="https://vuser.niceduck.io/register?code=QS0hzI2y" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 67 | [xxai](/blog/xxai/) | 16.9元 100G/月 | 否 | 有 | <a href="https://xx-ai.co?invite_code=K2TpsDcg" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 68 | [快狸](/blog/kuaili/) | 10元 30G/月 | 否 | 有 | <a href="https://ermaozi.kuailicloud.cc/#/register?code=nwj3Tk14" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
-| 69 | [暮光加速](/blog/twilight-airport/) | 20元 120GB/月 | 是 | 有 | <a href="https://ermaozi01.twilightaff.com/#/?code=4lhDLNFL" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 58 | [迅达](/blog/迅达/) | 15元 120G/月 | 否 | 无 | <a href="https://sulianproxy.com/register?code=bXIAotbG" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 59 | [唯兔云](/blog/唯兔云/) | 79.9元 45GB/年（历史资料，现价未确认） | 否 | 历史资料有，当前未确认 | <a href="https://a01.v2cvipaff.cc/#/?code=iaD6AgSx" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 60 | [Danke](/blog/danke/) | 已停止推广 | — | — | <a href="https://goflybit.com/#/register?code=7h1NCdM7" rel="sponsored nofollow noopener" target="_blank">前往 FlyBit</a> |
+| 61 | [CyberGuard](/blog/cyberguard/) | 18元 100G/月 | 否 | 有 | <a href="https://www.cyberguard.best/#/register?code=yoyUW3R9" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 62 | [白羊星](/blog/白羊星/) | 12元 100G/月 | 否 | 有 | <a href="https://baiyangxi.com/#/register?code=gelkjfjz" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 63 | [瞬云](/blog/瞬云/) | 8.25元 59G/月 | 是 | 无 | <a href="https://ddd.jichang.best" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 64 | [ssone](/blog/ssone/) | 15元 128GB/月（历史资料，现价未确认） | 否 | 有 | <a href="https://www.flybit6202.com/#/register?code=MmE2PsQJ" rel="sponsored nofollow noopener" target="_blank">前往 FlyBit</a> |
+| 65 | [99吧](/blog/99吧/) | 9.9元 70GB/月 | 否 | 有 | <a href="https://99vpn.bar/#/register?code=qzpkbzHF" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 66 | [Aladdin](/blog/aladdin/) | 30元 390G/半年 | 否 | 无 | <a href="https://short.thisgourl.xyz/#/register?code=tvLw0oMj" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 67 | [好鸭云](/blog/好鸭云/) | 12元 100G/月 | 否 | 无 | <a href="https://vuser.niceduck.io/register?code=QS0hzI2y" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 68 | [xxai](/blog/xxai/) | 16.9元 100G/月 | 否 | 有 | <a href="https://xx-ai.co?invite_code=K2TpsDcg" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
+| 69 | [快狸](/blog/kuaili/) | 10元 30G/月 | 否 | 有 | <a href="https://ermaozi.kuailicloud.cc/#/register?code=nwj3Tk14" rel="sponsored nofollow noopener" target="_blank">前往官网</a> |
 
 </details>
 

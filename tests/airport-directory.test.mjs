@@ -6,8 +6,8 @@ const records = parseAirportDirectory(readFileSync(new URL('../src/content/blog/
 test('all original directory positions are present and the default order excludes archived rows',()=>{
  assert.equal(records.length,69);
  assert.deepEqual(records.map(r=>r.id),Array.from({length:69},(_,i)=>i+1));
- assert.deepEqual(records.filter(r=>!r.archived).map(r=>r.name),["flybit","XSUS","xxyun","网际快车","cocoduck","老头vpn","阿达西","百变小樱","冲上云霄","龙猫云","青云梯","智联网络","Edge-X","大哥云","星岛梦","随便云","u1s1","影子云","GW云洞","灯塔cloud","uuone","Runway","加速啦","锦云","TNT","全球云","无忧链接","环球梯","闪狐云","闪电鼠","灵猫网络","极连云","纵云梯","梯子云（LadderCloud）","速界","Lumo","跨界云","榴莲云","山水云","光年梯","神行加速","云图高速","秒秒云","隐形人","Firefly","梦想云","二猫云","一翻云","寰宇云","superbiu","浪网","可信云","sogo云","边缘节点","掌中世界","光速云"]);
- assert.deepEqual(records.filter(r=>r.archived).map(r=>r.name),["迅达","唯兔云","Danke","CyberGuard","白羊星","瞬云","ssone","99吧","Aladdin","好鸭云","xxai","快狸","暮光加速"]);
+ assert.deepEqual(records.filter(r=>!r.archived).map(r=>r.name),["flybit","XSUS","xxyun","网际快车","cocoduck","老头vpn","阿达西","百变小樱","冲上云霄","龙猫云","青云梯","智联网络","Edge-X","大哥云","星岛梦","随便云","u1s1","影子云","GW云洞","灯塔cloud","uuone","Runway","加速啦","锦云","TNT","全球云","无忧链接","环球梯","闪狐云","闪电鼠","灵猫网络","极连云","纵云梯","梯子云（LadderCloud）","速界","Lumo","跨界云","榴莲云","暮光加速","山水云","光年梯","神行加速","云图高速","秒秒云","隐形人","Firefly","梦想云","二猫云","一翻云","寰宇云","superbiu","浪网","可信云","sogo云","边缘节点","掌中世界","光速云"]);
+ assert.deepEqual(records.filter(r=>r.archived).map(r=>r.name),["迅达","唯兔云","Danke","CyberGuard","白羊星","瞬云","ssone","99吧","Aladdin","好鸭云","xxai","快狸"]);
  assert.equal(new Set(records.map(r=>r.href)).size,69);
 });
 test('explicit price evidence is distinct from historic, trial, annual and record-only entries',()=>{
