@@ -6,8 +6,9 @@ import { parseAirportDirectory, matchesAirportFilter, classifyMonthly } from "..
 const compare = "/blog/vpn-recommendation/";
 const risk = "/blog/scamvpn/%E6%B1%87%E6%80%BB/";
 const records = parseAirportDirectory(comparison);
-const verified = records.filter(r => matchesAirportFilter(r, "monthly"));
-const preview = [...verified, ...records.filter(r => classifyMonthly(r.price) === "record")].slice(0,8);
+const active = records.filter(r => !r.archived);
+const verified = active.filter(r => matchesAirportFilter(r, "monthly"));
+const preview = active.filter(r => matchesAirportFilter(r, "monthly-records")).slice(0,8);
 const posts = (await getCollection("blog")).filter(p => !p.data.pinned && !p.data.noindex && !p.id.startsWith("scamvpn/")).sort((a,b) => (b.data.updatedDate ?? b.data.pubDate).getTime()-(a.data.updatedDate ?? a.data.pubDate).getTime()).slice(0,6);
 const metadata = {
  title:"机场推荐 2026｜月付、流量包与订阅选购",
@@ -32,7 +33,7 @@ const metadata = {
       <a href={compare+"?filter=subscription#当前机场快速筛选"}><strong>通用订阅</strong><span>优先查看支持第三方客户端的机场</span></a>
     </nav>
     <section aria-labelledby="sample-heading">
-      <div class="section-title"><div><h2 id="sample-heading">20 元以内月付套餐</h2><p>先列官网已核对的月付，再列未重新核价的档案记录。</p></div><a href={compare}>完整对比表 →</a></div>
+      <div class="section-title"><div><h2 id="sample-heading">20 元以内月付套餐</h2><p>按本站推广合作表现的默认顺序展示；官网核价与资料价分开标注，不等同速度或质量排名。</p></div><a href={compare}>完整对比表 →</a></div>
       <p class="mobile-hint">横向滑动查看订阅、流量包和官网</p><div class="sample-wrap"><table class="sample"><thead><tr><th scope="col">机场</th><th scope="col">套餐记录</th><th scope="col">通用订阅</th><th scope="col">不限时包</th><th scope="col">官网</th></tr></thead>
       <tbody>{preview.map(r => <tr><th scope="row"><a href={r.href}>{r.name}</a></th><td>{r.price}{classifyMonthly(r.price)==="record" && <small class="record-label">资料价</small>}</td><td class:list={[r.sub==="是"?"yes":r.sub==="否"?"no":""]}>{r.sub}</td><td class:list={[r.pack.startsWith("有")?"yes":r.pack==="无"?"no":""]}>{r.pack}</td><td><a class="buy" href={r.offer} target="_blank" rel="sponsored nofollow noopener">{r.label}</a></td></tr>)}</tbody></table></div>
       <p class="fineprint">已核价 {verified.length} 家。<a href={compare+"?filter=monthly-records#当前机场快速筛选"}>查看其他月付资料</a> · 以结算页为准。部分官网链接含推广参数。</p>

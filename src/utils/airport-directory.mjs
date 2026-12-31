@@ -1,7 +1,10 @@
 // Shared build/browser classification. A price format alone is not evidence of current availability.
 const rowPattern = /^\| (\d+) \| \[([^\]]+)\]\((\/blog\/[^)]+)\)[^|]*\| ([^|]+) \| ([^|]+) \| ([^|]+) \| <a href="([^"]+)"[^>]+>([^<]+)<\/a> \|$/gm;
 export function parseAirportDirectory(markdown) {
+  const archiveStart = markdown.indexOf('<details data-airport-archive');
+  const archiveEnd = archiveStart < 0 ? -1 : markdown.indexOf('</details>', archiveStart);
   return [...markdown.matchAll(rowPattern)].map(m => ({
+    archived: archiveStart >= 0 && m.index > archiveStart && m.index < archiveEnd,
     id: Number(m[1]), name:m[2], href:m[3], price:m[4].trim(),
     sub:m[5].trim(), pack:m[6].trim(), offer:m[7], label:m[8]
   }));
