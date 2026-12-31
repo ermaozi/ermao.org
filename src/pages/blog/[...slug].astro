@@ -129,19 +129,32 @@ const metadata = {
     const search=controls.querySelector<HTMLInputElement>("[data-airport-search]")!;
     const select=controls.querySelector<HTMLSelectElement>("[data-airport-filter]")!;
     const count=controls.querySelector<HTMLElement>("[data-airport-count]")!;
-    const rows=[...table.querySelectorAll<HTMLTableRowElement>("tbody tr")];
+    const archive=content.querySelector<HTMLDetailsElement>("details[data-airport-archive]");
+    const archivedTable=archive?.querySelector("table");
+    const mainRows=[...table.querySelectorAll<HTMLTableRowElement>("tbody tr")];
+    const archiveRows=[...(archivedTable?.querySelectorAll<HTMLTableRowElement>("tbody tr")??[])];
+    const rows=[...mainRows,...archiveRows];
     const wrapper=document.createElement("div");wrapper.className="directory-scroll";wrapper.tabIndex=0;wrapper.setAttribute("aria-label","机场套餐比较表，横向滚动查看全部列");
     table.before(wrapper);wrapper.append(table);
+    if(archivedTable){
+      const archivedWrapper=wrapper.cloneNode(false) as HTMLElement;
+      archivedWrapper.setAttribute("aria-label","暂未核实及其他入口套餐表，横向滚动查看全部列");
+      archivedTable.before(archivedWrapper);archivedWrapper.append(archivedTable);
+    }
     const hint=document.createElement("p");hint.className="directory-scroll-hint";hint.textContent="横向滑动查看订阅、流量包和官网";wrapper.before(hint);
     for(const row of rows) for(const [index,yes,no] of [[3,"是","否"],[4,"有","无"]] as const){const c=row.cells[index];const v=c?.textContent?.trim()??"";if(v.startsWith(yes)) c.classList.add("status-yes");else if(v.startsWith(no))c.classList.add("status-no");}
     const filter=()=>{
-      const q=search.value.trim().toLocaleLowerCase();let shown=0;
+      const q=search.value.trim().toLocaleLowerCase();let shown=0,archivedShown=0;
       for(const row of rows){
         const cells=[...row.cells].map(c=>c.textContent?.trim()??"");
         const match=(!q||cells[1]?.toLocaleLowerCase().includes(q)) && matchesAirportFilter({price:cells[2]??"",sub:cells[3]??"",pack:cells[4]??""},select.value);
-        row.hidden=!match;if(match) shown++;
+        row.hidden=!match;if(match){if(archiveRows.includes(row)) archivedShown++;else shown++;}
       }
-      count.textContent=`显示 ${shown} / ${rows.length} 家`;
+      count.textContent=`显示 ${shown} / ${mainRows.length} 家 · 其他入口 ${archivedShown} 家`;
+      if(archive){
+        // Searching and explicit filters can find archived entries without making them default recommendations.
+        archive.open=Boolean((q||select.value!=="all")&&archivedShown);
+      }
     };
     const initial=new URLSearchParams(location.search).get("filter");
     if(initial && [...select.options].some(o=>o.value===initial)) select.value=initial;
@@ -164,6 +177,9 @@ const metadata = {
     .directory-controls span{font-size:.85rem;color:var(--muted-foreground);margin-left:auto;padding:.5rem}
     .directory-view :global(.article-content){max-width:none}
     .directory-view :global(.directory-scroll){overflow-x:auto;border:1px solid var(--border);border-radius:9px}
+    .directory-view :global(.directory-archive){margin:1rem 0;border:1px solid var(--border);border-radius:8px;padding:.75rem;background:var(--card)}
+    .directory-view :global(.directory-archive summary){font-size:.9rem;font-weight:650;cursor:pointer;color:var(--foreground)}
+    .directory-view :global(.directory-archive p){font-size:.85rem;margin:.7rem 0}
     .directory-view :global(table){width:100%;margin:0;white-space:nowrap;font-size:.9rem;line-height:1.45}
     .directory-view :global(th),.directory-view :global(td){padding:.65rem .7rem;vertical-align:middle}
     .directory-view :global(thead){background:var(--muted)}
