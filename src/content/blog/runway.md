@@ -1,5 +1,5 @@
 ---
-title: 2026 Runway机场评测：9.9元100G起的Shadowsocks机场推荐｜4K流媒体解锁
+title: 2027 Runway机场评测：9.9元100G起的Shadowsocks机场推荐｜4K流媒体解锁
 description: >-
   Runway机场怎么样？本文整理Runway最新套餐价格与核心特点：9.9元100G起，Shadowsocks协议，支持Netflix/YouTube解锁，含商务舱、头等舱与一次性流量包购买建议。
 pubDate: '2026-03-10'
@@ -15,7 +15,7 @@ tags:
   - 便宜机场
   - 流媒体解锁
 ---
-> **内容基准与时效说明**：本页用于快速形成候选决策，事实、价格与风险状态同步自二毛主站。建议先看结论和风险，再用月付套餐在自己的网络环境复测。
+> **内容基准与时效说明**：本页用于快速形成候选决策，事实、价格与风险状态同步自二毛主站。建议先看结论和风险，再用月付套餐在自己的网络环境复测。 2027 为选购导读年份；原资料及实际核验日期按原记录保留，未重新确认的价格与线路须以购前核验为准。
 >
 > 主站原文：[https://www.ermao.net/blog/runway/](https://www.ermao.net/blog/runway/)
 
@@ -131,7 +131,7 @@ A：适合预算敏感的新手、日常影音用户，以及对高流量和高�
 
 ## ✅ 总结：Runway是否值得买？
 
-Runway 的核心竞争力在于 **低门槛入门价 + 分层清晰的套餐体系**。如果你主要看重「预算可控、流媒体可用、节点可选」这三点，Runway 是 2026 年值得尝试的新选择之一。
+Runway 的核心竞争力在于 **低门槛入门价 + 分层清晰的套餐体系**。如果你主要看重「预算可控、流媒体可用、节点可选」这三点，Runway 可列入 2027 年购前核验的候选。
 
 适合人群：
 
@@ -153,7 +153,7 @@ Runway 的核心竞争力在于 **低门槛入门价 + 分层清晰的套餐体�
 
 ## 延伸阅读
 
-- [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+- [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 - [如何选择VPN机场避坑指南](https://www.ermao.net/article/choose-good-airport/)
 - [翻墙机场订阅指南：Clash节点购买、导入与机场推荐](https://www.ermao.net/article/jichang-subscription-guide/)
 

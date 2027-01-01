@@ -11,7 +11,7 @@ const verified = active.filter(r => matchesAirportFilter(r, "monthly"));
 const preview = active.filter(r => matchesAirportFilter(r, "monthly-records")).slice(0,8);
 const posts = (await getCollection("blog")).filter(p => !p.data.pinned && !p.data.noindex && !p.id.startsWith("scamvpn/")).sort((a,b) => (b.data.updatedDate ?? b.data.pubDate).getTime()-(a.data.updatedDate ?? a.data.pubDate).getTime()).slice(0,6);
 const metadata = {
- title:"机场推荐 2026｜月付、流量包与订阅选购",
+ title:`机场推荐 ${new Date().getFullYear()}｜月付、流量包与订阅选购`,
  description:"二毛翻墙机场严选：比较机场入门价格、流量周期、通用订阅和不限时流量包，查看机场评测、官网入口及跑路风险档案。",
  keywords:["机场推荐","便宜机场","月付机场","不限时流量包","Clash机场","VPN"], canonical:Astro.url.href
 };

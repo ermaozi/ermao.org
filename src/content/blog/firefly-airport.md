@@ -1,5 +1,5 @@
 ---
-title: "2026 Firefly 机场决策评测：年付折合8元/月，IPLC 与 VLESS"
+title: "2027 Firefly 机场决策评测：年付折合8元/月，IPLC 与 VLESS"
 description: "Firefly怎么选？围绕96元 60GB/月（年付）、官方客户端、套餐梯度，给出候选比较与购买决策建议。"
 pubDate: "2026-07-23"
 updatedDate: "2026-12-12"
@@ -13,7 +13,7 @@ tags:
   - 套餐对比
 ---
 
-> **内容基准与时效说明**：本页用于快速形成候选决策，事实、价格与风险状态同步自二毛主站。建议先看结论和风险，再用短周期套餐在自己的网络环境复测。
+> **内容基准与时效说明**：本页用于快速形成候选决策，事实、价格与风险状态同步自二毛主站。建议先看结论和风险，再用短周期套餐在自己的网络环境复测。 2027 为选购导读年份；原资料及实际核验日期按原记录保留，未重新确认的价格与线路须以购前核验为准。
 >
 > 主站原文：[https://www.ermao.net/blog/firefly-airport/](https://www.ermao.net/blog/firefly-airport/)
 
@@ -136,4 +136,4 @@ Firefly 官网：[注册并选择套餐](https://ermaozi01.fireflyaff.com/#/?cod
 - 套餐与节点可能调整，下单前应再次核对结算页，首次购买优先短周期或小流量档。
 - 本站侧重候选比较和购买决策，建议用明确的淘汰条件代替只看宣传卖点。
 
-继续横向比较：[本站机场汇总表](/blog/vpn-recommendation/)；查看持续维护的完整资料：[二毛主站 2026 机场推荐](https://www.ermao.net/posts/vpn/)。
+继续横向比较：[本站机场汇总表](/blog/vpn-recommendation/)；查看持续维护的完整资料：[二毛主站 2027 机场推荐](https://www.ermao.net/posts/vpn/)。
