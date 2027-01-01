@@ -1,5 +1,5 @@
 ---
-title: 2026 Sogo云机场评测：20元120GB起，自研客户端与通用订阅怎么选
+title: 2027 Sogo云机场评测：20元120GB起，自研客户端与通用订阅怎么选
 description: Sogo云机场怎么样？本文整理20元120GB活动档、周期订阅、一次性流量包、自研客户端、通用订阅、TG频道和购买建议，适合想先短周期验证的新手参考。
 pubDate: '2026-04-14'
 updatedDate: '2026-07-22'
@@ -8,7 +8,7 @@ tags:
   - 机场推荐
   - 科学上网
 ---
-> **内容基准与时效说明**：本页用于快速形成候选决策，事实、价格与风险状态同步自二毛主站。建议先看结论和风险，再用月付套餐在自己的网络环境复测。
+> **内容基准与时效说明**：本页用于快速形成候选决策，事实、价格与风险状态同步自二毛主站。建议先看结论和风险，再用月付套餐在自己的网络环境复测。 2027 为选购导读年份；原资料及实际核验日期按原记录保留，未重新确认的价格与线路须以购前核验为准。
 >
 > 主站原文：[https://www.ermao.net/blog/sogoyun/](https://www.ermao.net/blog/sogoyun/)
 
@@ -107,7 +107,7 @@ Sogo云的核心竞争点在于上手效率和订阅方式灵活性，而不是�
 
 ## 延伸阅读
 
-- [2026年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
+- [2027年最新机场推荐汇总](https://www.ermao.net/posts/vpn/)
 - [如何选择VPN机场避坑指南](https://www.ermao.net/article/choose-good-airport/)
 - [翻墙机场订阅指南：Clash节点购买、导入与机场推荐](https://www.ermao.net/article/jichang-subscription-guide/)
 

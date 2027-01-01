@@ -146,4 +146,4 @@ tags:
 - 套餐与节点可能调整，下单前应再次核对结算页，首次购买优先短周期或小流量档。
 - 本站侧重候选比较和购买决策，建议用明确的淘汰条件代替只看宣传卖点。
 
-继续横向比较：[本站机场汇总表](/blog/vpn-recommendation/)；查看持续维护的完整资料：[二毛主站 2026 机场推荐](https://www.ermao.net/posts/vpn/)。
+继续横向比较：[本站机场汇总表](/blog/vpn-recommendation/)；查看持续维护的完整资料：[二毛主站 2027 机场推荐](https://www.ermao.net/posts/vpn/)。
